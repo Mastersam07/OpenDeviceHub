@@ -114,7 +114,9 @@ public final class DeviceWindowManager {
                 ))
             }
             window.makeKeyAndOrderFront(nil)
-            window.makeFirstResponder(window.contentView)
+            // The content view is a plain container that refuses focus, so asking for it left
+            // nothing to receive keys until the screen was clicked.
+            controller.focusScreen()
         }
         controller.beginTrackingFrameChanges()
         return controller

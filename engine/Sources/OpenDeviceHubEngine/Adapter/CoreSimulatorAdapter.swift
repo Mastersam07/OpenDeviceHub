@@ -154,7 +154,6 @@ public final class CoreSimulatorAdapter: SimulatorAdapter, @unchecked Sendable {
     /// The older path only reaches the screen the device calls its main one: a foldable's cover.
     public func openInput(_ udid: String, screenID: Int) throws -> any InputSession {
         let fallback = try openInput(udid)
-        guard screenID != 0 else { return fallback }
 
         lock.lock()
         defer { lock.unlock() }

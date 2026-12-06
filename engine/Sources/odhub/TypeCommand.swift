@@ -22,7 +22,7 @@ struct Type: AsyncParsableCommand {
             throw ValidationError("That text contains a character with no unshifted key.")
         }
         let adapter = try AdapterFactory.make(for: XcodeLocator.locate())
-        let session = try adapter.openInput(udid)
+        let session = try adapter.openInput(udid, screenID: 0)
         defer { session.close() }
 
         for usage in usages {
