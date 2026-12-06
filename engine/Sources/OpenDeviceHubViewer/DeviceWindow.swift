@@ -10,11 +10,29 @@ final class DeviceWindow: NSWindow {
     var constrainsToScreen = false
 
     private var resize: DeviceResizeSession?
+
+    /// The view that turns Mac keystrokes into device key presses. Keys are handed to it whatever
+    /// holds focus in the window, so typing reaches the device even when the screen was never
+    /// clicked, a bar control took focus, or the screen is not in the window at all, as with the
+    /// iPhone Duo's model.
+    weak var keyTarget: NSResponder?
     private var pushedCursor = false
 
     /// A drag that starts on one of the device's corners resizes the window, keeping the device's
     /// shape. AppKit's own edge resize still works; this is the handle that is easy to hit.
     override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown || event.type == .keyUp,
+           let keyTarget,
+           firstResponder !== keyTarget,
+           !(firstResponder is NSText),
+           !event.modifierFlags.contains(.command) {
+            if event.type == .keyDown {
+                keyTarget.keyDown(with: event)
+            } else {
+                keyTarget.keyUp(with: event)
+            }
+            return
+        }
         if resize != nil {
             switch event.type {
             case .leftMouseDragged:

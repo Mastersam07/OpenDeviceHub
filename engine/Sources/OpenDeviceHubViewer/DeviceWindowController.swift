@@ -157,6 +157,7 @@ public final class DeviceWindowController: NSWindowController, NSWindowDelegate 
         window.isOpaque = false
         window.backgroundColor = .clear
         window.contentView = presentationView
+        window.keyTarget = screenView
         // Without this the body's buttons never see the pointer, so they cannot rise under it.
         window.acceptsMouseMovedEvents = true
         // No locked aspect ratio: the bar stops at its minimum width while the device carries on
@@ -504,6 +505,12 @@ public final class DeviceWindowController: NSWindowController, NSWindowDelegate 
     /// Starts persisting the window's frame. Called once the owner has finished placing it.
     public func beginTrackingFrameChanges() {
         tracksFrameChanges = true
+    }
+
+    /// Puts keyboard focus on the device's screen, so typing goes to the device.
+    public func focusScreen() {
+        guard let window, screenView.window === window else { return }
+        window.makeFirstResponder(screenView)
     }
 
     /// Whether the Mac's keystrokes reach this device.
